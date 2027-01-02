@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jobs in Germany</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{
+  --bg:#fff; --side:#f7f7f5; --text:#37352f; --muted:rgba(55,53,47,.65); --faint:rgba(55,53,47,.45);
+  --line:rgba(55,53,47,.09); --line2:rgba(55,53,47,.16); --hover:rgba(55,53,47,.06); --active:rgba(55,53,47,.1);
+  --accent:#2383e2; --shadow:0 0 0 1px rgba(15,15,15,.05),0 3px 6px rgba(15,15,15,.1),0 9px 24px rgba(15,15,15,.2);
+  --gray:#e3e2e0; --brown:#eee0da; --orange:#fadec9; --yellow:#fdecc8; --green:#dbeddb; --blue:#d3e5ef; --purple:#e8deee; --pink:#f5e0e9; --red:#ffe2dd;
+  --bar:#37352f;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --bg:#191919; --side:#202020; --text:rgba(255,255,255,.81); --muted:rgba(255,255,255,.55); --faint:rgba(255,255,255,.35);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16); --hover:rgba(255,255,255,.055); --active:rgba(255,255,255,.1);
+  --accent:#529cca; --shadow:0 0 0 1px rgba(255,255,255,.08),0 9px 24px rgba(0,0,0,.6);
+  --gray:#373737; --brown:#4a3228; --orange:#5c3b23; --yellow:#564328; --green:#243d30; --blue:#143a4e; --purple:#3c2d49; --pink:#4e2c3c; --red:#522e2a;
+  --bar:rgba(255,255,255,.75);
+}}
+:root[data-theme=dark]{
+  --bg:#191919; --side:#202020; --text:rgba(255,255,255,.81); --muted:rgba(255,255,255,.55); --faint:rgba(255,255,255,.35);
+  --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.16); --hover:rgba(255,255,255,.055); --active:rgba(255,255,255,.1);
+  --accent:#529cca; --shadow:0 0 0 1px rgba(255,255,255,.08),0 9px 24px rgba(0,0,0,.6);
+  --gray:#373737; --brown:#4a3228; --orange:#5c3b23; --yellow:#564328; --green:#243d30; --blue:#143a4e; --purple:#3c2d49; --pink:#4e2c3c; --red:#522e2a;
+  --bar:rgba(255,255,255,.75);
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font:14px/1.5 ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+.app{display:grid;grid-template-columns:248px 1fr;height:100vh}
+/* sidebar */
+.side{background:var(--side);border-right:1px solid var(--line);overflow-y:auto;padding:10px 6px 24px;display:flex;flex-direction:column;gap:2px}
+.ws{display:flex;align-items:center;gap:8px;padding:6px 10px 10px;font-weight:600}
+.ws i{width:22px;height:22px;border-radius:4px;background:var(--active);display:grid;place-items:center;font-style:normal;font-size:12px}
+.ws small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.3}
+.theme{margin-top:auto;padding:14px 10px 0;display:flex;gap:2px}.theme button{flex:1;border:1px solid var(--line2);background:none;padding:3px 0;font-size:12.5px;color:var(--muted);cursor:pointer}.theme button:first-child{border-radius:4px 0 0 4px}.theme button:last-child{border-radius:0 4px 4px 0}.theme button+button{border-left:0}.theme button.on{background:var(--active);color:var(--text)}
+.side h6{margin:14px 10px 2px;font-size:11.5px;font-weight:500;color:var(--faint);letter-spacing:.02em}
+.nav{display:flex;align-items:center;gap:8px;padding:4px 10px;border-radius:4px;cursor:pointer;color:var(--muted);font-weight:500;user-select:none;border:0;background:none;width:100%;text-align:left}
+.nav:hover{background:var(--hover)} .nav.on{background:var(--active);color:var(--text)}
+.nav svg{width:16px;height:16px;flex:none;opacity:.75}
+.nav span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav b{font-weight:400;font-size:12px;color:var(--faint)} .nav b.hot{background:#eb5757;color:#fff;border-radius:8px;padding:0 6px;font-weight:600}
+#menu,.only-xs{display:none}
+/* main */
+.main{overflow-y:auto;position:relative}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:10px;padding:8px 16px;min-height:44px;font-size:13.5px;color:var(--muted)}
+.top .grow{flex:1}
+.page{max-width:1320px;margin:0 auto;padding:18px 40px 120px}
+h1{font-size:32px;line-height:1.2;margin:12px 0 4px;font-weight:700;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 18px}
+.btn{border:1px solid var(--line2);background:var(--bg);border-radius:4px;padding:3px 10px;cursor:pointer;font-size:13.5px;white-space:nowrap}
+.btn:hover{background:var(--hover)} .btn.pri{background:var(--accent);border-color:transparent;color:#fff} .btn.pri:hover{filter:brightness(.94)}
+.btn.ghost{border-color:transparent;color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:2px}
+.filters select,.filters input{border:1px solid var(--line2);background:transparent;border-radius:14px;padding:2px 10px;font-size:13px;height:26px;color:var(--muted);max-width:190px}
+.filters select.set,.filters input.set{color:var(--accent);border-color:var(--accent);background:rgba(35,131,226,.07)}
+.filters input{width:130px} .filters input[type=checkbox]{width:14px;height:14px;padding:0;margin:0;accent-color:var(--accent)} .filters input::placeholder{color:var(--faint)}
+.filters label{font-size:13px;color:var(--muted);display:flex;gap:5px;align-items:center;margin-left:4px}
+table{border-collapse:collapse;width:100%;table-layout:fixed}
+th{font-weight:400;color:var(--muted);text-align:left;font-size:13px;padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:default}
+th.s{cursor:pointer} th.s:hover{color:var(--text)}
+td{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+tr.row{cursor:pointer} tr.row:hover td{background:var(--hover)}
+td.t{white-space:normal;font-weight:500} td.t small{display:block;font-weight:400;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+tr.grp td{background:var(--side);font-weight:600;padding-top:9px;padding-bottom:9px}
+tr.grp td span{color:var(--faint);font-weight:400;margin-left:6px}
+.tag{display:inline-block;border-radius:3px;padding:0 6px;font-size:12.5px;line-height:20px;white-space:nowrap;background:var(--gray)}
+.tag.green{background:var(--green)}.tag.blue{background:var(--blue)}.tag.yellow{background:var(--yellow)}.tag.orange{background:var(--orange)}
+.tag.red{background:var(--red)}.tag.purple{background:var(--purple)}.tag.pink{background:var(--pink)}.tag.brown{background:var(--brown)}
+.score{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:8px}
+.score i{flex:1;height:4px;border-radius:2px;background:var(--line2);position:relative;max-width:60px;display:block}
+.score i u{position:absolute;inset:0 auto 0 0;border-radius:2px;background:var(--bar)}
+.empty{padding:60px 0;text-align:center;color:var(--muted)}
+.more{display:block;margin:14px auto}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#eb5757;margin-right:6px;vertical-align:middle}
+/* peek */
+.scrim{position:fixed;inset:0;z-index:9;display:none} .scrim.on{display:block}
+.peek{position:fixed;top:0;right:0;bottom:0;width:min(640px,96vw);background:var(--bg);box-shadow:var(--shadow);z-index:10;transform:translateX(102%);transition:transform .18s ease;overflow-y:auto;padding:0 44px 80px}
+.peek.on{transform:none}
+.peek .bar{position:sticky;top:0;background:var(--bg);display:flex;gap:8px;align-items:center;padding:10px 0;margin:0 -28px;z-index:2}
+.peek h2{font-size:26px;line-height:1.25;margin:14px 0 2px;font-weight:700}
+.peek h3{font-size:15px;margin:26px 0 6px;font-weight:600}
+.props{display:grid;grid-template-columns:150px 1fr;row-gap:2px;margin-top:14px}
+.props dt{color:var(--muted);padding:4px 0} .props dd{margin:0;padding:4px 0;min-width:0;overflow-wrap:anywhere}
+.props select{border:1px solid var(--line2);background:transparent;border-radius:4px;padding:1px 6px}
+ul.clean{margin:0;padding-left:18px} ul.clean li{margin:3px 0}
+.bd{display:grid;grid-template-columns:96px 74px 1fr;gap:4px 10px;align-items:center;font-size:13.5px}
+.bd .n{color:var(--muted);font-size:13px} .bd .v{font-variant-numeric:tabular-nums;display:flex;gap:6px;align-items:center}
+.bd .v i{flex:1;height:4px;background:var(--line2);border-radius:2px;position:relative;display:block} .bd .v u{position:absolute;inset:0 auto 0 0;background:var(--bar);border-radius:2px}
+.quote{border-left:3px solid var(--line2);padding:2px 0 2px 12px;color:var(--muted);margin:6px 0;font-size:13.5px}
+.callout{background:var(--side);border-radius:4px;padding:12px 14px;margin:8px 0}
+.pre{white-space:pre-wrap;color:var(--muted);font-size:13.5px;max-height:340px;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:10px 12px}
+textarea{width:100%;min-height:70px;border:1px solid var(--line2);border-radius:4px;background:transparent;padding:8px}
+details summary{cursor:pointer;color:var(--muted);margin-top:18px}
+/* board */
+.board{display:flex;gap:12px;overflow-x:auto;padding-bottom:20px;align-items:flex-start}
+.col{flex:0 0 236px} .col h4{margin:0 0 8px;font-size:13.5px;font-weight:500;display:flex;gap:6px;align-items:center} .col h4 b{color:var(--faint);font-weight:400}
+.card{background:var(--bg);border-radius:4px;box-shadow:0 0 0 1px var(--line2),0 1px 2px rgba(15,15,15,.06);padding:8px 10px;margin-bottom:6px;cursor:pointer;font-weight:500}
+.card:hover{background:var(--hover)} .card small{display:block;font-weight:400;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px}
+.box{border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.box b{font-weight:600} .box p{margin:4px 0;color:var(--muted);font-size:13.5px}
+.links a{display:inline-block;margin:2px 6px 2px 0;font-size:13px;color:var(--accent);text-decoration:none} .links a:hover{text-decoration:underline}
+.form{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 18px}
+.form input,.form select{border:1px solid var(--line2);border-radius:4px;background:transparent;padding:4px 8px;height:30px}
+.kpi{display:flex;gap:28px;flex-wrap:wrap;margin:6px 0 16px} .kpi div{font-size:13px;color:var(--muted)} .kpi b{display:block;font-size:22px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+@media (max-width:1180px){.hide-md{display:none}}
+@media (max-width:900px){.app{grid-template-columns:1fr}.side{position:fixed;inset:0 auto 0 0;width:270px;z-index:12;transform:translateX(-102%);transition:transform .18s ease}.side.open{transform:none;box-shadow:var(--shadow)}#menu{display:block}.page{padding:12px 16px 100px}.hide-sm{display:none}}
+@media (max-width:640px){.hide-xs{display:none}.only-xs{display:inline}.peek{width:100vw;padding:0 20px 80px}.peek .bar{margin:0 -8px}.props{grid-template-columns:128px 1fr}.bd{grid-template-columns:84px 70px 1fr}.top{flex-wrap:wrap}h1{font-size:26px}.filters select{max-width:150px}}
+</style>
+<script>try{const t=localStorage.getItem('theme');if(t&&t!=='auto')document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="top"><button class="btn ghost" id="menu" aria-label="Menu">☰</button><span id="crumb"></span><span class="grow"></span><span id="queue"></span>
+      <a class="btn ghost" id="csv" href="/api/export.csv">Export CSV</a><button class="btn" id="crawl">Fetch new jobs</button></div>
+    <div class="page" id="page"></div>
+  </main>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="peek" id="peek"></aside>
+<script>
+const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let STATIC=false;
+let api=(p,body)=>fetch(p,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined).then(r=>r.json());
+const TIER={strong:['Strong match','green'],good:['Good match','blue'],adjacent:['Adjacent','yellow'],stretch:['Stretch','orange'],not_suitable:['Not suitable','gray']};
+const LANG={english_confirmed:['English confirmed','green'],english_likely:['English likely','blue'],unclear:['Language unclear','yellow'],german_required:['German required','red']};
+const TYPE={werkstudent:'Working student',internship:'Internship',thesis:'Thesis',graduate:'Graduate / trainee',full_time:'Full-time',part_time:'Part-time'};
+const STATUS={discovered:['Discovered','gray'],to_review:['To review','yellow'],shortlisted:['Shortlisted','blue'],applied:['Applied','purple'],interview:['Interview','green'],rejected:['Rejected','red'],withdrawn:['Withdrawn','brown'],closed:['Closed','gray']};
+const WORK={remote:'Remote',hybrid:'Hybrid',onsite:'On-site'}, KIND={startup:'Startup',corporate:'Large company',discovered:'Discovered locally',sme:'SME','':'Other'};
+const SRC={arbeitsagentur:'Bundesagentur für Arbeit',arbeitnow:'Arbeitnow',greenhouse:'Greenhouse',lever:'Lever',smartrecruiters:'SmartRecruiters',personio:'Personio',recruitee:'Recruitee',ashby:'Ashby',workday:'Workday',successfactors:'SuccessFactors',leads:'News leads',city_discovery:'City-by-city discovery'};
+const I={star:'<path d="M8 1.6l1.9 4 4.4.6-3.2 3 .8 4.3L8 11.4 4.1 13.5l.8-4.3-3.2-3 4.4-.6z"/>',spark:'<path d="M8 1v4M8 11v4M1 8h4M11 8h4M3.5 3.5l2 2M10.5 10.5l2 2M12.5 3.5l-2 2M5.5 10.5l-2 2"/>',list:'<path d="M2 4h12M2 8h12M2 12h12"/>',cap:'<path d="M1.5 6L8 3l6.5 3L8 9zM4 7.5V11c1.2 1 2.5 1.5 4 1.5s2.8-.5 4-1.5V7.5"/>',flask:'<path d="M6 2h4M6.5 2v4L3 13h10L9.5 6V2"/>',brief:'<rect x="2" y="5" width="12" height="8" rx="1"/><path d="M6 5V3h4v2"/>',globe:'<circle cx="8" cy="8" r="6"/><path d="M2 8h12M8 2c2 2 2 10 0 12M8 2c-2 2-2 10 0 12"/>',car:'<path d="M2 10l1.2-4h9.6L14 10v3H2zM4 13v1M12 13v1"/><circle cx="5" cy="10.6" r=".6"/><circle cx="11" cy="10.6" r=".6"/>',rocket:'<path d="M8 1.5c2.5 1.5 3.5 4 3 7l-1.5 2h-3L5 8.500c-.5-3 .5-5.500 3-7zM6.500 10.500L5 14M9.500 10.500L11 14"/>',pin:'<path d="M8 14.500s4.500-4 4.500-7.500a4.500 4.500 0 10-9 0c0 3.500 4.500 7.500 4.500 7.500z"/><circle cx="8" cy="7" r="1.5"/>',board:'<rect x="2" y="2.500" width="3.300" height="11" rx=".7"/><rect x="6.350" y="2.500" width="3.300" height="7" rx=".7"/><rect x="10.700" y="2.500" width="3.300" height="9" rx=".7"/>',bell:'<path d="M4 11V7a4 4 0 018 0v4l1.200 1.500H2.800zM6.500 14h3"/>',bulb:'<path d="M5.500 10.500a4 4 0 115 0V12h-5zM6.500 14h3"/>',pulse:'<path d="M1.500 8h3l1.500-4 3 8 1.500-4h4"/>',build:'<path d="M3 14V3h6v11M9 7h4v7M5 5.500h2M5 8h2M5 10.500h2M11 9.500h.500M11 11.500h.500M2 14h12"/>',gear:'<circle cx="8" cy="8" r="2.200"/><path d="M8 1.500v2M8 12.500v2M1.500 8h2M12.500 8h2M3.400 3.400l1.400 1.400M11.200 11.200l1.400 1.400M12.600 3.400l-1.400 1.400M4.800 11.200l-1.400 1.400"/>'};
+const ico=n=>`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">${I[n]}</svg>`;
+const VIEWS=[
+ ['Discover'],
+ ['best','Best matches','star',{tier:'strong,good'},'Strong and good matches, ranked by score.'],
+ ['new','Newly discovered','spark',{days:'7',sort:'new'},'Everything first seen in the last 7 days.'],
+ ['all','All matches','list',{},'Every active, suitable opening.'],
+ ['Employment type'],
+ ['werkstudent','Werkstudent','cap',{type:'werkstudent'},'Working-student roles compatible with enrolment.'],
+ ['intern','Internships & thesis','flask',{type:'internship,thesis'},'Internships (mandatory and voluntary) and thesis positions.'],
+ ['fulltime','Full-time & graduate','brief',{type:'full_time,graduate,part_time'},'Permanent, graduate and part-time professional roles.'],
+ ['Focus'],
+ ['english','English confirmed','globe',{lang:'english_confirmed'},'German is optional or English is the stated working language.'],
+ ['automotive','Automotive companies','car',{sector:'automotive'},'OEMs, suppliers, EV and mobility employers.'],
+ ['startups','Startups & emerging','rocket',{kind:'startup'},'Startups and scale-ups.'],
+ ['portals','From job portals','list',{portal:'1',sort:'new'},'Openings read from job portals and nationwide boards, newest first. Updates as each fetch runs.'],
+ ['regions','Jobs by region','pin',{sort:'score'},'Grouped by German federal state.'],
+ ['Pipeline'],
+ ['tracker','Application tracker','board',null,'Move roles from review to offer.'],
+ ['alerts','Alerts','bell',null,'New vacancies that match your saved searches.'],
+ ['leads','Hiring leads','bulb',null,'Signals, not vacancies: plant openings, ramp-ups, funding rounds.'],
+ ['System'],
+ ['sources','Sources & health','pulse',null,'Where jobs come from, and what cannot be collected.'],
+ ['companies','Companies','build',null,'Career pages read directly.'],
+ ['settings','Searches & settings','gear',null,'Saved searches, alert rules, crawl frequency.'],
+];
+/* Static build: the same dashboard, reading data.json instead of the local API. Tracking stays in this browser. */
+STATIC = true;
+{
+  const drop = new Set(['alerts', 'companies', 'settings']);
+  for (let i = VIEWS.length - 1; i >= 0; i--) if (drop.has(VIEWS[i][0])) VIEWS.splice(i, 1);
+  VIEWS.find(v => v[0] === 'System')[0] = 'More';
+  Object.assign(VIEWS.find(v => v[0] === 'sources'), {1: 'Search other sites', 4: 'LinkedIn, Indeed and others cannot be collected automatically. These links open ready-made searches.'});
+  Object.assign(VIEWS.find(v => v[0] === 'tracker'), {4: 'Statuses and notes are saved only in this browser, on this device.'});
+  Object.assign(VIEWS.find(v => v[0] === 'portals'), {4: 'Openings from job portals and nationwide boards, newest first.'});
+}
+const store = {
+  get(k) { try { return JSON.parse(localStorage.getItem('jobs.' + k)) || {} } catch (e) { return {} } },
+  set(k, v) { try { localStorage.setItem('jobs.' + k, JSON.stringify(v)); return true } catch (e) { alert('Could not save: this browser blocks local storage.'); return false } }
+};
+let DATA;
+const load = () => DATA = DATA || fetch('data.json?d=' + new Date().toISOString().slice(0, 13)).then(r => { if (!r.ok) throw new Error('data.json ' + r.status); return r.json() });
+const daysAgo = n => new Date(Date.now() - n * 864e5).toISOString();
+function merged(D) {
+  const t = store.get('track'), seen = new Set(D.jobs.map(j => j.id));
+  const live = D.jobs.map(j => ({state: 'active', status: 'discovered', notes: '', ...j, ...(t[j.id] ? {status: t[j.id].status, notes: t[j.id].notes} : {})}));
+  const gone = Object.entries(t).filter(([id]) => !seen.has(id)).map(([, x]) => ({...x.job, state: 'closed', status: x.status, notes: x.notes}));
+  return {live, gone};
+}
+function filterJobs(list, p) {
+  const has = (k, col) => { if (!p[k]) return; const v = String(p[k]).split(','); list = list.filter(j => v.includes(String(j[col] ?? ''))) };
+  [['tier', 'tier'], ['lang', 'language_class'], ['type', 'employment_type'], ['category', 'category'], ['region', 'region'], ['sector', 'sector'],
+   ['kind', 'company_kind'], ['workplace', 'workplace'], ['source', 'source']].forEach(([k, c]) => has(k, c));
+  const inc = (s, q) => String(s || '').toLowerCase().includes(q.toLowerCase());
+  if (p.portal) list = list.filter(j => j.portal);
+  if (p.company) list = list.filter(j => inc(j.company, p.company));
+  if (p.city) list = list.filter(j => inc(j.city, p.city) || inc(j.location, p.city));
+  if (p.min_score) list = list.filter(j => j.score >= +p.min_score);
+  if (p.days) list = list.filter(j => j.first_seen >= daysAgo(+p.days));
+  if (p.published_days) list = list.filter(j => (j.published_at || '') >= daysAgo(+p.published_days).slice(0, 10));
+  if (p.q) for (const w of p.q.split(/\s+/).slice(0, 6)) list = list.filter(j => inc([j.title, j.company, j.role, j.location, ...j.required_skills].join(' '), w));
+  const by = (a, b) => a < b ? 1 : a > b ? -1 : 0;
+  const S = {score: (a, b) => b.score - a.score || by(a.first_seen, b.first_seen), new: (a, b) => by(a.first_seen, b.first_seen) || b.score - a.score,
+    published: (a, b) => by(a.published_at || '', b.published_at || '') || b.score - a.score, company: (a, b) => a.company.localeCompare(b.company, 'de') || b.score - a.score};
+  return [...list].sort(S[p.sort] || S.score);
+}
+api = async (path, body) => {
+  const D = await load(), u = new URL(path, 'http://x'), p = Object.fromEntries(u.searchParams), {live, gone} = merged(D);
+  let m;
+  if (u.pathname === '/api/jobs') {
+    const list = p.tracker ? [...live, ...gone].filter(j => j.status !== 'discovered') : filterJobs(live, p);
+    return {total: list.length, jobs: list.slice(0, +(p.limit || 100))};
+  }
+  if ((m = u.pathname.match(/^\/api\/jobs\/(\w+)$/))) {
+    const j = [...live, ...gone].find(x => x.id === m[1]);
+    if (!j) return {error: 'not found'};
+    if (body) {
+      const t = store.get('track'), {status, notes, state, ...job} = j, next = {status, notes, ...body};
+      if (next.status === 'discovered' && !next.notes) delete t[j.id]; else t[j.id] = {...next, job};
+      store.set('track', t); Object.assign(j, next);
+    }
+    return j;
+  }
+  if (u.pathname === '/api/facets') {
+    const F = {labels: D.labels}, count = c => { const n = {}; live.forEach(j => n[j[c] || ''] = (n[j[c] || ''] || 0) + 1); return Object.entries(n).sort((a, b) => b[1] - a[1]) };
+    ['tier', 'language_class', 'employment_type', 'category', 'region', 'sector', 'company_kind', 'workplace', 'source'].forEach(c => F[c] = count(c));
+    return F;
+  }
+  const hidden = store.get('leads'), leads = D.leads.filter(l => !hidden[l.id]);
+  if (u.pathname === '/api/stats') return {active_matches: live.length, best: live.filter(j => ['strong', 'good'].includes(j.tier)).length,
+    new_7d: live.filter(j => j.first_seen >= daysAgo(7)).length, english_confirmed: live.filter(j => j.language_class === 'english_confirmed').length,
+    excluded_german: D.excluded_german, excluded_fit: D.excluded_fit, tracked: [...live, ...gone].filter(j => j.status !== 'discovered').length,
+    leads: leads.length, queue: 0, last_crawl: D.generated};
+  if (u.pathname === '/api/leads') return leads;
+  if ((m = u.pathname.match(/^\/api\/leads\/(\w+)\/dismiss$/))) { hidden[m[1]] = 1; store.set('leads', hidden); return {ok: true} }
+  return {error: 'not available'};
+};
+sources = async () => {
+  const D = await load(), groups = {};
+  D.channels.forEach(c => (groups[c.group] = groups[c.group] || []).push(c));
+  $('#page').innerHTML = head(cur()) + Object.entries(groups).map(([g, cs]) => `<h3>${esc(g)}</h3><div class="grid2">${cs.map(c => `<div class="box"><b>${esc(c.name)}</b><div class="links">${
+    c.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.q || 'Open')} ↗</a>`).join('')}</div></div>`).join('')}</div>`).join('');
+};
+$('#csv').addEventListener('click', async e => {
+  e.preventDefault();
+  const D = await load(), cols = ['title', 'company', 'location', 'employment_type', 'workplace', 'language_class', 'score', 'tier', 'published_at', 'first_seen', 'status', 'salary', 'deadline', 'url'];
+  const cell = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"' };
+  const csv = '\ufeff' + [cols.join(','), ...filterJobs(merged(D).live, params()).map(j => cols.map(c => cell(j[c])).join(','))].join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], {type: 'text/csv'})); a.download = 'jobs.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+});
+$('#crawl').style.display = 'none';
+
+const S={view:'best',f:{},sort:'score',jobs:[],total:0,facets:null,stats:{},limit:100};
+const tag=(m,k)=>m[k]?`<span class="tag ${m[k][1]}">${esc(m[k][0])}</span>`:'';
+const day=s=>s?String(s).slice(0,10):'—';
+const rel=s=>{if(!s)return'—';const d=(Date.now()-new Date(s))/864e5;return d<1?'today':d<2?'yesterday':d<31?Math.floor(d)+' days ago':day(s)};
+
+function side(){
+  const st=S.stats, cnt={best:st.best,new:st.new_7d,all:st.active_matches,english:st.english_confirmed,tracker:st.tracked,leads:st.leads};
+  $('#side').innerHTML=`<div class="ws"><i>J</i><div>${STATIC?'Jobs in Germany<small>Updated every morning</small>':'Job Engine<small>Germany · matched to your resume</small>'}</div></div>`+
+   VIEWS.map(v=>v.length===1?`<h6>${v[0]}</h6>`:`<button class="nav ${S.view===v[0]?'on':''}" data-v="${v[0]}">${ico(v[2])}<span>${v[1]}</span>${
+     v[0]==='alerts'&&st.unread_alerts?`<b class="hot">${st.unread_alerts}</b>`:cnt[v[0]]!=null?`<b>${cnt[v[0]]}</b>`:''}</button>`).join('')+
+   `<div class="theme">${['auto','light','dark'].map(t=>`<button data-theme-set="${t}" class="${theme()===t?'on':''}">${t[0].toUpperCase()+t.slice(1)}</button>`).join('')}</div>`;
+}
+const theme=()=>{try{return localStorage.getItem('theme')||'auto'}catch(e){return'auto'}};
+$('#side').onclick=e=>{const t=e.target.closest('[data-theme-set]');if(t){const v=t.dataset.themeSet;try{localStorage.setItem('theme',v)}catch(e){}
+  if(v==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=v;return side()}
+  const b=e.target.closest('[data-v]');if(b){$('#side').classList.remove('open');go(b.dataset.v)}};
+$('#menu').onclick=e=>{e.stopPropagation();$('#side').classList.toggle('open')};$('.main').addEventListener('click',()=>$('#side').classList.remove('open'));
+function go(v){S.view=v;S.f={};S.limit=100;S.sort=(VIEWS.find(x=>x[0]===v)[3]||{}).sort||'score';location.hash=v;render()}
+const cur=()=>VIEWS.find(x=>x[0]===S.view);
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h!==S.view&&VIEWS.some(v=>v[0]===h)){unpeek();S.view=h;S.f={};S.limit=100;S.sort=(cur()[3]||{}).sort||'score';render()}});
+
+async function refreshStats(){S.stats=await api('/api/stats');side();
+  $('#queue').innerHTML=S.stats.queue?`Fetching… ${S.stats.queue} tasks left`:(S.stats.last_crawl?(STATIC?'Updated '+new Date(S.stats.last_crawl).toLocaleString('en-GB',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+(Date.now()-new Date(S.stats.last_crawl)>36*36e5?' · update overdue':''):'Last fetch '+rel(S.stats.last_crawl)):'No data yet')}
+async function render(){
+  const v=cur();$('#crumb').textContent=STATIC?v[1]:'Job Engine / '+v[1];side();
+  $('#csv').style.display=v[3]?'':'none';
+  if(v[3])return jobsView(v);
+  ({tracker,alerts:alertsView,leads,sources,companies,settings})[S.view]();
+}
+const head=(v,extra='')=>`<h1>${esc(v[1])}</h1><p class="sub">${esc(v[4])}${extra}</p>`;
+
+/* ---------- job table views ---------- */
+function params(){const p={...cur()[3],...S.f,sort:S.sort,limit:S.view==='regions'?3000:S.limit};Object.keys(p).forEach(k=>p[k]===''&&delete p[k]);return p}
+function sel(key,label,opts,labels){const cur_=S.f[key]||'';
+  return `<select data-f="${key}" class="${cur_?'set':''}"><option value="">${label}</option>${opts.map(o=>{const val=Array.isArray(o)?o[0]:o,n=Array.isArray(o)?` (${o[1]})`:'';
+    return val===''?'':`<option value="${esc(val)}" ${cur_===String(val)?'selected':''}>${esc((l=>Array.isArray(l)?l[0]:l)(labels&&labels[val])||val)}${n}</option>`}).join('')}</select>`}
+async function jobsView(v){
+  if(!S.facets)S.facets=await api('/api/facets');
+  const p=params(),F=S.facets,L=F.labels,base=v[3];Object.entries(L.source||{}).forEach(([k,n])=>{if(n!==k)SRC[k]=n});
+  $('#csv').href='/api/export.csv?'+new URLSearchParams(p);
+  const d=await api('/api/jobs?'+new URLSearchParams(p));S.jobs=d.jobs;S.total=d.total;
+  const fl=[
+    `<input data-f="q" placeholder="Search title, text…" value="${esc(S.f.q||'')}" class="${S.f.q?'set':''}">`,
+    sel('category','Role category',F.category,L.category),
+    base.type?'':sel('type','Employment type',F.employment_type,TYPE),
+    base.lang?'':sel('lang','Language',F.language_class,LANG),
+    base.tier?'':sel('tier','Match',F.tier,TIER),
+    sel('region','Region',F.region,L.region),
+    `<input data-f="city" placeholder="City" value="${esc(S.f.city||'')}" class="${S.f.city?'set':''}" style="width:90px">`,
+    base.sector?'':sel('sector','Industry',F.sector,L.sector),
+    sel('workplace','Workplace',F.workplace,WORK),
+    sel('min_score','Min score',['50','60','70','80']),
+    sel('published_days','Published',[['7'],['14'],['30']].map(x=>x[0]),{7:'Last 7 days',14:'Last 14 days',30:'Last 30 days'}),
+    `<input data-f="company" placeholder="Company" value="${esc(S.f.company||'')}" class="${S.f.company?'set':''}" style="width:110px">`,
+    STATIC?'':`<label><input type="checkbox" data-f="include_excluded" ${S.f.include_excluded?'checked':''}> Show excluded</label>`,
+    sel('source','Source',F.source,SRC),
+    `<span style="flex:1"></span>`,`<label>Sort <select id="sort" class="set">${[['score','Best match'],['new','Newest found'],['published','Recently published'],['company','Company A–Z']].map(o=>`<option value="${o[0]}" ${S.sort===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>`,Object.keys(S.f).length?`<button class="btn ghost" id="clear">Clear</button>`:'',STATIC?'':`<button class="btn" id="save">Save search</button>`];
+  const st=S.stats, cols=[['Role','',''],['Company','company','150px'],['Location','','130px'],['Type','','118px'],['Language','','136px'],['Match','','112px'],['Score','score','82px'],['Found','new','96px']];if(S.sort==='published')cols[7]=['Published','published','96px'];
+  let rows='';
+  if(S.view==='regions'){
+    const g={};d.jobs.forEach(j=>(g[j.region||'']=g[j.region||'']||[]).push(j));
+    rows=Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([r,js])=>`<tr class="grp"><td colspan="${innerWidth<=640?3:innerWidth<=900?5:innerWidth<=1180?6:8}">${esc(L.region[r]||'Location not specified')}<span>${js.length}</span></td></tr>`+js.map(row).join('')).join('');
+  } else rows=d.jobs.map(row).join('');
+  $('#page').innerHTML=head(v,` <b>${d.total}</b> ${d.total===1?'role':'roles'}${st.excluded_german!=null?` · ${st.excluded_german} hidden for requiring German · ${st.excluded_fit} hidden as weak fit`:''}.`)+
+    `<div class="filters">${fl.join('')}</div>`+
+    (d.jobs.length?`<table><thead><tr>${cols.map(c=>`<th class="${c[1]?'s':''} ${['Type','Found'].includes(c[0])?'hide-md':c[0]==='Location'?'hide-sm':['Company','Language'].includes(c[0])?'hide-xs':''}" data-s="${c[1]}" style="width:${c[2]}">${c[0]}${S.sort===c[1]?' ↓':''}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table>`+
+      (d.total>d.jobs.length&&S.view!=='regions'?`<button class="btn more" id="more">Show more (${d.total-d.jobs.length} left)</button>`:'')
+     :`<div class="empty">${st.active_matches?'No roles match these filters.':'No jobs yet. Press “Fetch new jobs” to run the first crawl.'}</div>`);
+}
+function row(j){const isNew=(Date.now()-new Date(j.first_seen))<864e5*2;
+  return `<tr class="row" data-id="${j.id}"><td class="t">${isNew?'<span class="dot" title="New"></span>':''}${esc(j.title)}<small><span class="only-xs">${esc(j.company)} · </span>${esc(j.role||'')}${S.view==='portals'?' · via '+esc(SRC[j.source]||j.source):''}${j.status!=='discovered'?' · '+STATUS[j.status][0]:''}${j.state!=='active'?' · no longer listed':''}</small></td>
+   <td class="hide-xs">${esc(j.company)}</td><td class="hide-sm">${esc(j.city||j.location||'—')}${j.workplace&&j.workplace!=='onsite'?` · ${WORK[j.workplace]}`:''}</td><td class="hide-md">${esc(TYPE[j.employment_type]||j.employment_type)}</td>
+   <td class="hide-xs">${tag(LANG,j.language_class)}</td><td>${tag(TIER,j.tier)}</td><td><div class="score">${Math.round(j.score)}<i><u style="width:${j.score}%"></u></i></div></td><td class="hide-md" style="color:var(--muted)">${S.sort==='published'?day(j.published_at):rel(j.first_seen)}</td></tr>`}
+$('#page').addEventListener('change',e=>{if(e.target.id==='sort'){S.sort=e.target.value;return render()}const k=e.target.dataset.f;if(!k)return;
+  const val=e.target.type==='checkbox'?(e.target.checked?'1':''):e.target.value.trim();if(val)S.f[k]=val;else delete S.f[k];S.limit=100;render()});
+$('#page').addEventListener('click',async e=>{
+  const r=e.target.closest('[data-id]');if(r)return peek(r.dataset.id);
+  const s=e.target.closest('th.s');if(s){S.sort=s.dataset.s;return render()}
+  if(e.target.id==='more'){S.limit+=200;return render()}
+  if(e.target.id==='clear'){S.f={};return render()}
+  if(e.target.id==='save'){const name=prompt('Name this search (new matches will raise an alert):',cur()[1]);if(name){const p=params();delete p.sort;delete p.limit;delete p.days;await api('/api/searches',{name,params:p});alert('Saved. Manage it under Searches & settings.')}}
+  const a=e.target.closest('[data-act]');if(a)act(a.dataset.act,a.dataset.arg,a);
+});
+
+/* ---------- side peek ---------- */
+async function peek(id){
+  const j=await api('/api/jobs/'+id);if(j.error)return;
+  const bd=Object.entries(j.breakdown).map(([k,v])=>`<div>${k[0].toUpperCase()+k.slice(1)}</div><div class="v">${v.score}<span style="color:var(--faint)">/${v.max}</span><i><u style="width:${100*v.score/v.max}%"></u></i></div><div class="n">${esc(v.note)}</div>`).join('');
+  const ev=j.language_evidence.map(x=>`<div class="quote">${x.kind==='note'?'':'“'}${esc(x.quote)}${x.kind==='note'?'':'”'}</div>`).join('');
+  const li=a=>a.length?`<ul class="clean">${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<span style="color:var(--muted)">None found.</span>';
+  const prop=(k,v)=>v?`<dt>${k}</dt><dd>${v}</dd>`:'';
+  $('#peek').innerHTML=`<div class="bar"><button class="btn ghost" id="close">» Close</button><span style="flex:1"></span>
+     <a class="btn pri" href="${esc(j.url)}" target="_blank" rel="noopener">Open application page ↗</a></div>
+   <h2>${esc(j.title)}</h2><div style="color:var(--muted)">${esc(j.company)} · ${esc(j.location)}</div>
+   ${j.state!=='active'?`<div class="callout">This vacancy is no longer listed at its source (${esc(j.state)} ${day(j.closed_at)}).</div>`:''}
+   <dl class="props">
+    ${prop('Match',`${tag(TIER,j.tier)} <b>${j.score}</b> / 100`)}
+    ${prop('Recommendation',esc(j.recommendation)+` · ${esc(j.priority)} priority`)}
+    ${prop('Status',`<select id="status">${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${j.status===k?'selected':''}>${v[0]}</option>`).join('')}</select>`)}
+    ${prop('Language',tag(LANG,j.language_class))}
+    ${prop('Employment',esc(TYPE[j.employment_type]||j.employment_type)+(j.enrolment_required?' · enrolment required':''))}
+    ${prop('Workplace',esc(WORK[j.workplace]||''))}
+    ${prop('Region',esc(j.region_name))}
+    ${prop('Hours',esc(j.hours))}${prop('Duration',esc(j.duration))}${prop('Start',esc(j.start_date))}
+    ${prop('Salary',esc(j.salary))}${prop('Deadline',esc(j.deadline))}
+    ${prop('Experience asked',esc(j.experience_req))}${prop('Education asked',esc(j.education_req))}
+    ${prop('Role category',esc((S.facets?.labels.category[j.category]||'')+(j.role?' — '+j.role:'')))}
+    ${prop('Industry',esc(S.facets?.labels.sector[j.sector]||j.sector))}
+    ${prop('Published',day(j.published_at))}${prop('First seen',day(j.first_seen))}${prop('Last verified',day(j.last_verified))}
+    ${prop('Sources',j.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(SRC[s.source]||s.source)}${s.via?' ('+esc(s.via)+')':''}</a>`).join(', ')+(j.reposted?` · reposted ${j.reposted}×`:''))}
+    ${prop('Contact',esc(j.contact))}${prop('Requisition',esc(j.requisition_id))}
+   </dl>
+   <h3>Why this role</h3>${li(j.reasons)}
+   <h3>Score breakdown</h3><div class="bd">${bd}</div>
+   <h3>Gaps against the posting</h3>${li(j.missing)}
+   ${j.flags.length?`<h3>Verify before applying</h3>${li(j.flags)}`:''}
+   <h3>Language evidence</h3>${ev||'<span style="color:var(--muted)">No language statement in the ad.</span>'}
+   ${j.required_skills.length?`<h3>Requirements detected</h3><div>${j.required_skills.map(s=>`<span class="tag" style="margin:0 4px 4px 0">${esc(s)}</span>`).join('')}</div>`:''}
+   ${j.responsibilities?`<h3>Responsibilities</h3><div class="pre">${esc(j.responsibilities)}</div>`:''}
+   ${j.requirements?`<h3>Requirements</h3><div class="pre">${esc(j.requirements)}</div>`:''}
+   <h3>Notes</h3><textarea id="notes" placeholder="Add a note…">${esc(j.notes||'')}</textarea>
+   ${j.description?`<details><summary>Full posting text</summary><div class="pre" style="max-height:none">${esc(j.description)}</div></details>`:''}
+   ${(j.events||[]).length?`<details><summary>History</summary>${li(j.events.map(e=>`${day(e.at)} — ${e.kind} ${e.detail||''}`))}</details>`:''}`;
+  $('#peek').classList.add('on');$('#scrim').classList.add('on');$('#peek').scrollTop=0;
+  $('#close').onclick=unpeek;
+  $('#status').onchange=async e=>{await api('/api/jobs/'+id,{status:e.target.value});refreshStats();render()};
+  $('#notes').onchange=e=>api('/api/jobs/'+id,{notes:e.target.value});
+}
+function unpeek(){$('#peek').classList.remove('on');$('#scrim').classList.remove('on')}
+$('#scrim').onclick=unpeek;document.addEventListener('keydown',e=>e.key==='Escape'&&unpeek());
+
+/* ---------- other views ---------- */
+async function tracker(){
+  const d=await api('/api/jobs?tracker=1&state=all&limit=500');
+  const cols=Object.keys(STATUS).filter(s=>s!=='discovered');
+  $('#page').innerHTML=head(cur(),` Set a status from any role's panel to add it here.`)+(d.jobs.length?`<div class="board">${cols.map(s=>{const js=d.jobs.filter(j=>j.status===s);
+    return `<div class="col"><h4>${tag(STATUS,s)}<b>${js.length}</b></h4>${js.map(j=>`<div class="card" data-id="${j.id}">${esc(j.title)}<small>${esc(j.company)} · ${esc(j.city||'')}</small><small>${Math.round(j.score)} · ${LANG[j.language_class][0]}${j.state!=='active'?' · no longer listed':''}</small></div>`).join('')}</div>`}).join('')}</div>`
+   :`<div class="empty">Nothing tracked yet. Open a role and change its status to “To review” or “Shortlisted”.</div>`);
+}
+async function alertsView(){
+  const a=await api('/api/alerts');
+  $('#page').innerHTML=head(cur())+(a.length?`<div class="form"><button class="btn" data-act="readall">Mark all as read</button></div><table><thead><tr><th>Role</th><th style="width:20%">Company</th><th style="width:26%">Saved search</th><th style="width:9%">Score</th><th style="width:11%">Raised</th></tr></thead><tbody>${
+    a.map(x=>`<tr class="row" data-id="${x.job_id}"><td class="t">${x.read?'':'<span class="dot"></span>'}${esc(x.title)}<small>${esc(TYPE[x.employment_type]||'')} · ${LANG[x.language_class][0]}</small></td><td>${esc(x.company)}</td><td>${esc(x.search)}</td><td>${Math.round(x.score)}</td><td style="color:var(--muted)">${rel(x.created)}</td></tr>`).join('')}</tbody></table>`
+   :`<div class="empty">No alerts yet. They appear when a crawl finds a new role that matches a saved search.</div>`);
+}
+async function leads(){
+  const l=await api('/api/leads');
+  $('#page').innerHTML=head(cur())+`<div class="callout">These are news items that suggest future hiring. None of them is a confirmed vacancy; check the company's career page before acting.</div>`+
+   (l.length?`<table><thead><tr><th>Headline</th><th style="width:18%">Signal</th><th style="width:20%">Feed</th><th style="width:10%">Date</th><th style="width:8%"></th></tr></thead><tbody>${
+    l.map(x=>`<tr><td class="t"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.title)}</a><small>${esc(x.summary)}</small></td><td><span class="tag orange">Lead</span> ${esc(x.signal)}</td><td>${esc(x.source)}</td><td>${day(x.published)}</td><td><button class="btn ghost" data-act="dismiss" data-arg="${x.id}">Dismiss</button></td></tr>`).join('')}</tbody></table>`
+   :`<div class="empty">No leads collected yet.</div>`);
+}
+async function sources(){
+  const d=await api('/api/sources'),H={ok:'green','never run':'gray',degraded:'yellow',failing:'red','needs key':'orange'},P=d.prospects;
+  const groups={};d.channels.forEach(c=>(groups[c.group]=groups[c.group]||[]).push(c));
+  $('#page').innerHTML=head(cur())+
+   `<h3>Collected automatically</h3><table><thead><tr><th>Source</th><th style="width:30%">How it is read</th><th style="width:9%">Health</th><th style="width:9%">Targets</th><th style="width:9%">Listed</th><th style="width:9%">Relevant</th><th style="width:9%">Active jobs</th><th style="width:11%">Last run</th></tr></thead><tbody>${
+    d.sources.map(s=>`<tr><td class="t">${esc(s.label||SRC[s.name]||s.name)}<small>${s.needs.length?'add '+esc(s.needs.join(', '))+' to data/keys.json · ':''}every ${s.interval_hours} h${s.failing.length?` · ${s.failing.length} failing: ${esc(s.failing.slice(0,2).map(f=>f.target+' ('+(f.error||'').slice(0,40)+')').join(', '))}`:''}</small></td><td style="white-space:normal;color:var(--muted)">${esc(s.access)}</td><td><span class="tag ${H[s.health]}">${s.health}</span></td><td>${s.crawled}/${s.targets}</td><td>${s.found}</td><td>${s.relevant}</td><td>${s.active_jobs}</td><td style="color:var(--muted)">${rel(s.last)}</td></tr>`).join('')}</tbody></table>
+    <h3 style="margin-top:28px">City-by-city company discovery</h3><p class="sub">Each city is searched on the Bundesagentur job board; every employer found is checked for a public career page on a supported platform and, if it has one, added under Companies.</p>
+    <div class="kpi"><div><b>${P.total}</b>employers found</div><div><b>${P.probed}</b>checked so far</div><div><b>${P.boards}</b>career pages added</div></div>
+    ${P.by_city.length?`<div class="links">${P.by_city.map(c=>`<span class="tag" style="margin:0 4px 4px 0">${esc(c.city)} ${c.n}${c.boards?` · ${c.boards} added`:''}</span>`).join('')}</div>`:''}
+    <h3 style="margin-top:28px">Not collected automatically</h3><p class="sub">These channels forbid automated access or sit behind a login. The limitation is recorded here, with ready-made searches to run by hand.</p>`+
+    Object.entries(groups).map(([g,cs])=>`<h3>${esc(g)}</h3><div class="grid2">${cs.map(c=>`<div class="box"><b>${esc(c.name)}</b><p>${esc(c.limitation)}</p><div class="links">${c.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.q||'Open')} ↗</a>`).join('')}</div></div>`).join('')}</div>`).join('');
+}
+async function companies(list){
+  const c=list||await api('/api/companies');
+  $('#page').innerHTML=head(cur(),` <b>${c.length}</b> career pages are read directly.`)+
+   `<div class="form"><input id="cname" placeholder="Company name, e.g. Lilium" style="width:240px"><select id="csector"><option value="">Industry…</option>${Object.entries(S.facets?.labels.sector||{}).map(([k,v])=>`<option value="${k}">${esc(v)}</option>`).join('')}</select>
+    <select id="ckind"><option value="">Size…</option><option value="startup">Startup</option><option value="sme">SME</option><option value="corporate">Large company</option></select>
+    <button class="btn pri" data-act="addco">Find career page</button><span id="cmsg" style="color:var(--muted)"></span></div>
+   <table><thead><tr><th>Company</th><th style="width:16%">Platform</th><th style="width:18%">Industry</th><th style="width:15%">Type</th><th style="width:11%">Matches</th><th style="width:11%"></th></tr></thead><tbody>${
+    c.map(x=>`<tr><td class="t">${esc(x.name)}<small>${esc(x.token)}</small></td><td>${esc(SRC[x.ats]||x.ats)}</td><td>${esc(S.facets?.labels.sector[x.sector]||'—')}</td><td>${esc(KIND[x.kind]||x.kind)}</td><td>${x.matches||'—'}</td><td><button class="btn ghost" data-act="toggleco" data-arg="${x.id}">${x.active?'Pause':'Resume'}</button></td></tr>`).join('')}</tbody></table>`;
+}
+async function settings(){
+  const [s,ss]=await Promise.all([api('/api/settings'),api('/api/searches')]);
+  $('#page').innerHTML=head(cur())+`<h3>Saved searches</h3>`+(ss.length?`<table><thead><tr><th>Name</th><th style="width:38%">Filters</th><th style="width:9%">Roles</th><th style="width:10%">Alerts</th><th style="width:9%"></th></tr></thead><tbody>${
+    ss.map(x=>`<tr><td class="t">${esc(x.name)}</td><td style="white-space:normal;color:var(--muted)">${esc(Object.entries(x.params).map(([k,v])=>k+': '+v).join(' · ')||'all matches')}</td><td>${x.count}</td><td><button class="btn ghost" data-act="togsearch" data-arg="${x.id}">${x.alerts?'On':'Off'}</button></td><td><button class="btn ghost" data-act="delsearch" data-arg="${x.id}">Delete</button></td></tr>`).join('')}</tbody></table>`:'<p class="sub">None yet. Use “Save search” on any job view.</p>')+
+   `<h3 style="margin-top:28px">Search frequency</h3><p class="sub">Hours between crawls per source. Used by the background scheduler and by the morning run.</p><div class="form">${
+    Object.entries(s.interval_hours).map(([k,v])=>`<label style="width:250px;display:flex;justify-content:space-between;align-items:center">${esc(SRC[k]||k)} <input type="number" min="1" max="720" value="${v}" data-int="${k}" style="width:76px"></label>`).join('')}</div>
+    <div class="form"><label>Alert only at score ≥ <input type="number" id="minalert" value="${s.alert_min_score}" style="width:70px"></label>
+     <label>New employers checked per run <input type="number" id="probes" value="${s.probes_per_run}" style="width:76px"></label>
+     <label><input type="checkbox" id="sched" ${s.scheduler_enabled?'checked':''}> Background scheduler while this dashboard runs</label>
+     <button class="btn pri" data-act="savesettings">Save</button><span id="smsg" style="color:var(--muted)"></span></div>`;
+}
+async function act(a,arg,el){
+  if(a==='readall'){await api('/api/alerts/read',{});refreshStats();alertsView()}
+  if(a==='dismiss'){await api(`/api/leads/${arg}/dismiss`,{});leads()}
+  if(a==='toggleco')companies(await api(`/api/companies/${arg}/toggle`,{}));
+  if(a==='delsearch'){await api(`/api/searches/${arg}/delete`,{});settings()}
+  if(a==='togsearch'){await api(`/api/searches/${arg}/toggle`,{});settings()}
+  if(a==='addco'){const name=$('#cname').value.trim();if(!name)return;$('#cmsg').textContent='Looking for a public career page…';
+    const r=await api('/api/companies',{name,sector:$('#csector').value,kind:$('#ckind').value,de_default:1});
+    if(r.found&&r.found.length){await companies(r.companies);$('#cmsg').textContent=`Added ${name} (${SRC[r.found[0].ats]}, ${r.found[0].postings} postings). Crawl queued.`}
+    else $('#cmsg').textContent='No public board found on a supported platform. Check the company site by hand.'}
+  if(a==='savesettings'){const iv={};document.querySelectorAll('[data-int]').forEach(i=>iv[i.dataset.int]=+i.value);
+    await api('/api/settings',{interval_hours:iv,alert_min_score:+$('#minalert').value,probes_per_run:+$('#probes').value,scheduler_enabled:$('#sched').checked});$('#smsg').textContent='Saved.'}
+}
+$('#crawl').onclick=async()=>{const r=await api('/api/crawl',{});$('#queue').textContent=`Queued ${r.queued} sources…`;setTimeout(refreshStats,1500)};
+let lastQ=0;setInterval(async()=>{await refreshStats();if(lastQ&&!S.stats.queue){S.facets=null;render()}else if(S.stats.queue&&cur()[3]&&!$('#peek').classList.contains('on')&&document.activeElement.tagName!=='INPUT')render();lastQ=S.stats.queue},8000);
+(async()=>{const h=location.hash.slice(1);if(VIEWS.some(v=>v[0]===h))S.view=h;S.sort=(cur()[3]||{}).sort||'score';await refreshStats();S.facets=await api('/api/facets');render()})();
+</script>
+</body>
+</html>
